@@ -1,0 +1,178 @@
+/* JANO'S Totems — wizard por pasos. Tema oscuro, violeta de marca. */
+:root{
+  --bg:#0e0e12; --panel:#16161d; --panel2:#1e1e27; --border:#2b2b36;
+  --brand:#9a3ba5; --brand-2:#782c85; --brand-ink:#f3e3f6;
+  --text:#e9e9f0; --muted:#9a9aa8; --ok:#38b764; --err:#ff5470; --warn:#ffb020;
+  --radius:14px;
+  color-scheme:dark;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;
+  line-height:1.5;-webkit-font-smoothing:antialiased;overflow:auto}
+h1,h2,h3{margin:0;text-wrap:balance}
+button{font-family:inherit;font-size:15px;cursor:pointer;border:none;border-radius:11px;
+  padding:11px 18px;background:var(--panel2);color:var(--text);transition:.15s background,.1s transform}
+button:hover{background:#2a2a35}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:var(--brand-2);color:#fff;font-weight:600}
+button.primary:hover{background:var(--brand)}
+button.ghost{background:transparent;border:1px solid var(--border)}
+button.ghost:hover{background:var(--panel2)}
+button.big{padding:14px 24px;font-size:16px;border-radius:12px}
+button.small{padding:6px 11px;font-size:13px}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+input[type=range]{accent-color:var(--brand)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;vertical-align:middle}
+.hint{color:var(--muted);font-size:13px}
+.lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+
+#app{min-height:100%;display:flex;flex-direction:column}
+
+/* ───── Topbar con pasos ───── */
+.topbar{display:flex;align-items:center;gap:18px;padding:12px 20px;background:var(--panel);
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.toplogo{height:30px;width:auto}
+.steps{list-style:none;display:flex;gap:8px;margin:0;padding:0;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;
+  padding:5px 12px;border-radius:999px;border:1px solid transparent;cursor:pointer}
+.steps li .num{width:20px;height:20px;border-radius:50%;background:var(--panel2);color:var(--muted);
+  display:grid;place-items:center;font-size:12px;font-weight:700}
+.steps li.on{color:#fff;border-color:var(--brand);background:rgba(154,59,165,.12)}
+.steps li.on .num{background:var(--brand-2);color:#fff}
+.steps li.done .num{background:var(--ok);color:#06240f}
+.steps li.done{color:var(--text)}
+.topbar #restartBtn{margin-left:auto}
+
+/* ───── Pantallas ───── */
+#main{flex:1;display:flex;flex-direction:column}
+.screen{flex:1;width:100%;max-width:960px;margin:0 auto;padding:26px max(16px,env(safe-area-inset-left,0px)) 40px;
+  display:flex;flex-direction:column;gap:18px;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.stephead h2{font-size:22px}
+.stephead p{margin:4px 0 0;color:var(--muted)}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:8px}
+
+/* ───── Bienvenida ───── */
+.welcome{align-items:center;justify-content:center;text-align:center}
+.wcard{max-width:460px;display:flex;flex-direction:column;align-items:center;gap:16px;
+  background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:40px 32px}
+.wlogo{height:64px;width:auto;margin-bottom:4px}
+.wcard h1{font-size:28px}
+.wcard .lead{color:var(--muted);margin:0}
+.field{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px}
+.field label{font-size:15px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper input{width:76px;text-align:center;background:var(--panel2);color:var(--text);
+  border:1px solid var(--border);border-radius:10px;padding:10px;font-size:20px;font-weight:700}
+.stepper button{width:42px;height:42px;padding:0;font-size:22px;line-height:1}
+.foothint{color:var(--muted);font-size:12px;margin:0;display:flex;gap:7px;align-items:center}
+
+/* ───── Paso 1: dropzone grande ───── */
+.dropbig{flex:1;min-height:300px;border:2px dashed var(--border);border-radius:var(--radius);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  color:var(--muted);background:var(--panel);transition:border-color .15s,background .15s}
+.dropbig:hover{border-color:var(--brand)}
+.dropbig svg{opacity:.5}
+.dropbig-main{font-size:20px;color:var(--text);font-weight:600}
+.dropbig-sub{font-size:13px}
+.dropbig-count{margin-top:10px;background:var(--panel2);border:1px solid var(--border);
+  border-radius:999px;padding:6px 16px;color:var(--text);font-size:14px}
+
+/* ───── Paso 2: recorte ───── */
+.progress{height:6px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.progress .bar{height:100%;background:var(--ok);width:0;transition:width .2s ease}
+.cropstage{flex:1;min-height:56vh;background:
+  repeating-conic-gradient(#15151c 0% 25%,#101016 0% 50%) 50%/22px 22px;
+  border:1px solid var(--border);border-radius:var(--radius);display:grid;place-items:center;overflow:hidden}
+#wizCanvas{width:100%;height:100%;touch-action:none;cursor:grab}
+#wizCanvas.grabbing{cursor:grabbing}
+.cropctl{display:flex;flex-direction:column;gap:10px}
+.zoomrow{display:flex;align-items:center;gap:12px}
+.zoomrow input[type=range]{flex:1;max-width:420px}
+
+/* Paso 2: layout con panel lateral de tiras formándose */
+.cropgrid{display:grid;grid-template-columns:1fr 300px;gap:18px;flex:1;min-height:0}
+.cropmain{display:flex;flex-direction:column;gap:12px;min-height:0}
+.cropmain .cropstage{min-height:420px}
+.cropside{border:1px solid var(--border);border-radius:14px;background:var(--panel);
+  display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.sideh{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  padding:12px 14px;border-bottom:1px solid var(--border)}
+.cropside .scroll{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.sloteh{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.sstrip{display:flex;gap:3px;background:#000;padding:5px;border-radius:7px;flex-wrap:nowrap;overflow-x:auto;
+  width:max-content;max-width:100%}
+.stwrap{position:relative;flex:none;transition:opacity .15s ease}
+.sstrip canvas{height:104px;width:auto;border-radius:3px;display:block}
+.stwrap.pending{opacity:.35}
+.stwrap.current{outline:2px solid var(--brand);outline-offset:2px;border-radius:5px}
+.stwrap.confirmed canvas{outline:2px solid var(--ok);outline-offset:-2px}
+.stwrap .tick{position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;
+  background:var(--ok);color:#06240f;font-size:9px;font-weight:900;display:grid;place-items:center}
+.sempty{height:104px;width:26px;border:1px dashed #333;border-radius:3px;flex:none}
+.slote.done .sloteh{color:var(--ok)}
+.donetag{color:var(--ok);font-weight:700}
+.slote.done .sstrip{box-shadow:0 0 0 1px rgba(56,183,100,.5)}
+.slote.celebrate .sstrip{animation:tirapop .7s ease}
+@keyframes tirapop{
+  0%{box-shadow:0 0 0 0 rgba(56,183,100,0);transform:scale(1)}
+  25%{box-shadow:0 0 0 5px rgba(56,183,100,.6);transform:scale(1.02)}
+  100%{box-shadow:0 0 0 1px rgba(56,183,100,.5);transform:scale(1)}
+}
+.confetti{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:60;
+  transform:translate(-50%,-50%)}
+
+/* Aviso de tira incompleta */
+.incompleterow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;
+  padding:9px 11px;border:1px solid var(--warn);border-radius:9px;background:rgba(255,176,32,.08)}
+.incompleterow .warn{color:var(--warn);font-size:13px;font-weight:600}
+.lote.incomplete .strip,.slote.incomplete .sstrip{box-shadow:0 0 0 1px rgba(255,176,32,.45)}
+.toast.warn{border-left-color:var(--warn)}
+@media (max-width:820px){
+  .cropgrid{grid-template-columns:1fr}
+  .cropside{max-height:280px}
+  .cropmain .cropstage{min-height:50vh}
+}
+
+/* ───── Lotes (pasos 3 y 4) ───── */
+.ordertools{display:flex;gap:8px}
+.lotes{display:flex;flex-direction:column;gap:16px}
+.lote{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--panel);animation:fade .2s ease}
+.lote h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px}
+.strip{display:flex;gap:4px;justify-content:flex-start;background:#000;padding:7px;border-radius:8px;
+  flex-wrap:nowrap;overflow-x:auto;width:max-content;max-width:100%;margin-inline:auto}
+.totemwrap{position:relative;display:flex;flex:none}
+.strip canvas{height:168px;width:auto;border-radius:3px;cursor:grab;transition:opacity .12s,outline-color .12s}
+.strip canvas:active{cursor:grabbing}
+.strip canvas.dragging{opacity:.35}
+.strip canvas.dropover{outline:3px solid var(--brand);outline-offset:-3px}
+.totemwrap.confirmed canvas{outline:2px solid var(--ok);outline-offset:-2px}
+.totemwrap .tick{position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;
+  background:var(--ok);color:#06240f;font-size:12px;font-weight:900;display:grid;place-items:center;
+  pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.55)}
+.emptyslot{height:168px;width:42px;border:1px dashed #333;border-radius:3px;display:grid;place-items:center;
+  color:#555;font-size:10px;flex:none}
+.lote .acts{margin-top:10px;display:flex;justify-content:flex-end}
+.exportrow{display:flex;align-items:center;gap:12px;margin-top:4px}
+
+/* ───── Toast + drop overlay ───── */
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;display:flex;
+  flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:#23232e;border:1px solid var(--border);border-left:3px solid var(--brand);
+  padding:10px 16px;border-radius:9px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:80vw}
+.toast.err{border-left-color:var(--err)}
+.toast.ok{border-left-color:var(--ok)}
+#dropfull{position:fixed;inset:0;z-index:40;background:rgba(120,44,133,.25);
+  border:3px dashed var(--brand);display:none;place-items:center;font-size:24px;font-weight:700;color:#fff}
+#dropfull.on{display:grid}
+
+@media (max-width:640px){
+  .stepper input{font-size:18px}
+  .steps li{padding:4px 9px;font-size:12px}
+}

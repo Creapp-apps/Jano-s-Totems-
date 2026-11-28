@@ -1,0 +1,19 @@
+{
+  "name": "janos-totem-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Redimensionador de fotos a formato totem (128x512) — 100% navegador, sin servidor.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "heic2any": "0.0.4",
+    "jszip": "3.10.1"
+  },
+  "devDependencies": {
+    "vite": "5.4.10"
+  }
+}

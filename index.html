@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Armá tótems de fotos paso a paso, en tu navegador. Sin servidor, sin subir nada.">
+<title>JANO'S Totems</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Barra superior con pasos -->
+  <header class="topbar" id="topbar" hidden>
+    <img id="topLogo" class="toplogo" alt="JANO'S">
+    <ol class="steps" id="steps">
+      <li data-step="load"><span class="num">1</span> Cargar</li>
+      <li data-step="crop"><span class="num">2</span> Recortar</li>
+      <li data-step="order"><span class="num">3</span> Ordenar</li>
+      <li data-step="export"><span class="num">4</span> Descargar</li>
+    </ol>
+    <button class="ghost small" id="restartBtn" hidden>Empezar de nuevo</button>
+  </header>
+
+  <main id="main">
+
+    <!-- Bienvenida -->
+    <section class="screen welcome" id="scr-welcome">
+      <div class="wcard">
+        <img id="welcomeLogo" class="wlogo" alt="JANO'S">
+        <h1>Armá tus tótems</h1>
+        <p class="lead">Cargás tus fotos, las recortás una por una y descargás las tiras listas para el totem. Todo en tu compu, nada se sube a internet.</p>
+        <div class="field">
+          <label for="startTotems">¿Cuántos tótems entran en cada tira?</label>
+          <div class="stepper">
+            <button class="ghost" id="totemsMinus" aria-label="menos">−</button>
+            <input type="number" id="startTotems" min="1" max="20" value="5">
+            <button class="ghost" id="totemsPlus" aria-label="más">+</button>
+          </div>
+          <span class="hint">Normalmente 5. En eventos especiales puede ser más.</span>
+        </div>
+        <button class="primary big" id="startBtn">Empezar →</button>
+        <p class="foothint"><span class="dot"></span> Sin servidor · nada se sube · al cerrar no queda nada</p>
+      </div>
+    </section>
+
+    <!-- Paso 1: Cargar -->
+    <section class="screen" id="scr-load" hidden>
+      <div class="stephead">
+        <h2>Paso 1 · Cargá tus fotos</h2>
+        <p>Arrastrá acá todas las fotos que vayas a trabajar. Después las recortás de a una.</p>
+      </div>
+      <div class="dropbig" id="dropbig">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <div class="dropbig-main">Arrastrá tus fotos acá</div>
+        <div class="dropbig-sub">o</div>
+        <button class="primary" id="pickBtn">Elegir fotos</button>
+        <input type="file" id="fileInput" accept="image/*,.heic,.heif" multiple hidden>
+        <div class="dropbig-count" id="loadCount" hidden></div>
+      </div>
+      <div class="navrow">
+        <span></span>
+        <button class="primary big" id="toCrop" disabled>Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- Paso 2: Recortar -->
+    <section class="screen" id="scr-crop" hidden>
+      <div class="stephead">
+        <h2>Paso 2 · Recortá cada foto</h2>
+        <p id="cropCounter">Foto 1 de 1</p>
+      </div>
+      <div class="progress"><div class="bar" id="cropBar"></div></div>
+      <div class="cropgrid">
+        <div class="cropmain">
+          <div class="cropstage">
+            <canvas id="wizCanvas"></canvas>
+          </div>
+          <div class="cropctl">
+            <span class="hint">Arrastrá la foto para moverla · usá la rueda o el control para hacer zoom</span>
+            <div class="zoomrow">
+              <span class="lbl">Zoom</span>
+              <input type="range" id="zoom" min="100" max="400" value="100">
+              <button class="ghost small" id="recenter">Centrar</button>
+            </div>
+          </div>
+        </div>
+        <aside class="cropside">
+          <h3 class="sideh">Cómo van quedando las tiras</h3>
+          <div class="scroll" id="cropLotes"></div>
+        </aside>
+      </div>
+      <div class="navrow">
+        <button class="ghost big" id="cropPrev">← Anterior</button>
+        <button class="primary big" id="cropConfirm">Confirmar y seguir →</button>
+      </div>
+    </section>
+
+    <!-- Paso 3: Ordenar -->
+    <section class="screen" id="scr-order" hidden>
+      <div class="stephead">
+        <h2>Paso 3 · Ordená los tótems</h2>
+        <p>Arrastrá los tótems para reacomodarlos y que no queden fotos parecidas pegadas.</p>
+      </div>
+      <div class="ordertools">
+        <button class="ghost" id="shuffleBtn">Mezclar</button>
+        <button class="ghost" id="rotateBtn">Rotar</button>
+      </div>
+      <div class="lotes" id="lotes"></div>
+      <div class="navrow">
+        <button class="ghost big" id="orderBack">← Volver a recortar</button>
+        <button class="primary big" id="toExport">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- Paso 4: Descargar -->
+    <section class="screen" id="scr-export" hidden>
+      <div class="stephead">
+        <h2>Paso 4 · Descargá tus tótems</h2>
+        <p>Listo. Bajá cada tira por separado, o todas juntas en un ZIP.</p>
+      </div>
+      <div class="lotes" id="lotesExport"></div>
+      <div class="exportrow">
+        <button class="ghost big" id="exportBack">← Volver a ordenar</button>
+        <span style="flex:1"></span>
+        <button class="primary big" id="exportAll">Descargar todo (ZIP)</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="dropfull">Soltá las fotos acá</div>
+  <div id="toast"></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
